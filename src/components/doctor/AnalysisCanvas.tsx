@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
-import { Download, Scan, AlertTriangle, CheckCircle } from 'lucide-react';
+import { Download, Scan, AlertTriangle, CheckCircle, FileText, Pill, Activity } from 'lucide-react';
 import { type AnalysisResult } from '@/lib/simulateAnalysis';
 import { MANDATORY_DISCLAIMER, EXPORT_DISCLAIMER } from '@/lib/safetyFilter';
 import {
@@ -125,6 +125,10 @@ export function AnalysisCanvas({ imageFile, analysisResult, isAnalyzing }: Analy
       area_cm2: analysisResult.areaCm2,
       volume_cm3: analysisResult.volumeCm3,
       percent_change: analysisResult.pctChange,
+      tumor_type: analysisResult.tumorType,
+      tumor_grade: analysisResult.tumorGrade,
+      recommended_medications: analysisResult.recommendedMedication,
+      summary: analysisResult.summary,
       disclaimer: EXPORT_DISCLAIMER,
       clinician_reviewed: true,
     };
@@ -216,6 +220,51 @@ export function AnalysisCanvas({ imageFile, analysisResult, isAnalyzing }: Analy
                     {parseFloat(analysisResult.pctChange) > 0 ? '+' : ''}{analysisResult.pctChange}%
                   </span>
                 </div>
+              </div>
+
+              {/* Tumor Type & Grade */}
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-3">
+                <div className="flex items-center gap-2">
+                  <Activity className="h-5 w-5 text-primary" />
+                  <h4 className="font-semibold text-foreground">Diagnosis Summary</h4>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Tumor Type</p>
+                    <p className="font-medium text-foreground text-sm">{analysisResult.tumorType}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Classification</p>
+                    <Badge variant="outline" className="mt-1">{analysisResult.tumorGrade}</Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Recommended Medications */}
+              <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
+                <div className="flex items-center gap-2">
+                  <Pill className="h-5 w-5 text-emerald-600" />
+                  <h4 className="font-semibold text-foreground">Recommended Medications</h4>
+                </div>
+                <ul className="space-y-2">
+                  {analysisResult.recommendedMedication.map((med, index) => (
+                    <li key={index} className="flex items-center gap-2 text-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="text-foreground">{med}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Analysis Summary */}
+              <div className="rounded-lg border border-border bg-secondary/50 p-4 space-y-2">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-muted-foreground" />
+                  <h4 className="font-semibold text-foreground">Analysis Summary</h4>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {analysisResult.summary}
+                </p>
               </div>
 
               {/* Clinician Review Checkbox */}

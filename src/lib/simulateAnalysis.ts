@@ -17,6 +17,10 @@ export interface AnalysisResult {
   pctChange: string;
   seed: string;
   timestamp: string;
+  tumorType: string;
+  tumorGrade: string;
+  recommendedMedication: string[];
+  summary: string;
 }
 
 export async function simulateAnalysis(
@@ -67,6 +71,42 @@ export async function simulateAnalysis(
   const prevMaskPixels = Math.floor(maskPixels * (0.8 + prevRng() * 0.4));
   const pctChange = (((maskPixels - prevMaskPixels) / prevMaskPixels) * 100).toFixed(1);
 
+  // Tumor types for simulation
+  const tumorTypes = [
+    'Glioblastoma Multiforme (GBM)',
+    'Meningioma',
+    'Astrocytoma',
+    'Oligodendroglioma',
+    'Schwannoma',
+    'Pituitary Adenoma',
+    'Medulloblastoma',
+    'Ependymoma',
+  ];
+  
+  const tumorGrades = ['Grade I (Low)', 'Grade II (Low-Intermediate)', 'Grade III (Intermediate-High)', 'Grade IV (High)'];
+  
+  // Medication recommendations mapped to tumor types
+  const medicationMap: Record<string, string[]> = {
+    'Glioblastoma Multiforme (GBM)': ['Temozolomide (Temodar)', 'Bevacizumab (Avastin)', 'Lomustine (CCNU)'],
+    'Meningioma': ['Hydroxyurea', 'Somatostatin analogs', 'Interferon-alpha'],
+    'Astrocytoma': ['Temozolomide (Temodar)', 'Procarbazine', 'Vincristine'],
+    'Oligodendroglioma': ['PCV (Procarbazine, CCNU, Vincristine)', 'Temozolomide'],
+    'Schwannoma': ['Bevacizumab (Avastin)', 'Lapatinib'],
+    'Pituitary Adenoma': ['Cabergoline', 'Bromocriptine', 'Octreotide'],
+    'Medulloblastoma': ['Cisplatin', 'Vincristine', 'Cyclophosphamide'],
+    'Ependymoma': ['Carboplatin', 'Etoposide', 'Vincristine'],
+  };
+
+  const tumorTypeIndex = Math.floor(rng() * tumorTypes.length);
+  const tumorType = tumorTypes[tumorTypeIndex];
+  const gradeIndex = Math.floor(rng() * tumorGrades.length);
+  const tumorGrade = tumorGrades[gradeIndex];
+  const recommendedMedication = medicationMap[tumorType] || ['Consult oncologist'];
+
+  // Generate summary
+  const changeDirection = parseFloat(pctChange) > 0 ? 'increased' : parseFloat(pctChange) < 0 ? 'decreased' : 'stable';
+  const summary = `Detected ${tumorType} with ${tumorGrade} classification. Total affected area: ${areaCm2} cm², estimated volume: ${volumeCm3} cm³. Compared to previous scan, lesion size has ${changeDirection} by ${Math.abs(parseFloat(pctChange))}%. ${recommendedMedication.length} treatment options identified for clinician review.`;
+
   return {
     boxes,
     maskData,
@@ -75,5 +115,9 @@ export async function simulateAnalysis(
     pctChange,
     seed: hash.slice(0, 8),
     timestamp: new Date().toISOString(),
+    tumorType,
+    tumorGrade,
+    recommendedMedication,
+    summary,
   };
 }
