@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Medical teal palette */
+    --primary: 169 88% 32%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Background - soft clinical white */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+    
+    /* Cards - clean white */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+    
+    /* Secondary - slate tones */
+    --secondary: 210 14% 93%;
+    --secondary-foreground: 215 25% 35%;
+    
+    /* Muted - subtle grays */
+    --muted: 210 14% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Accent - light teal */
+    --accent: 169 50% 95%;
+    --accent-foreground: 169 88% 25%;
+    
+    /* Status colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 169 88% 32%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom tokens */
+    --teal-primary: 169 88% 32%;
+    --teal-light: 169 50% 95%;
+    --teal-dark: 169 90% 22%;
+    --slate-text: 215 16% 47%;
+    --clinical-bg: 210 20% 98%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(169 88% 32%) 0%, hsl(169 70% 45%) 50%, hsl(185 60% 50%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 99%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(169 50% 97%) 0%, hsl(210 20% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 27% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 27% / 0.08), 0 2px 4px -2px hsl(215 25% 27% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 27% / 0.08), 0 4px 6px -4px hsl(215 25% 27% / 0.05);
+    --shadow-glow: 0 0 20px hsl(169 88% 32% / 0.15);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 169 88% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 169 50% 95%;
+    --sidebar-accent-foreground: 169 88% 25%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 169 88% 32%;
+  }
+
+  .dark {
+    --primary: 169 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+    
+    --card: 220 18% 14%;
+    --card-foreground: 210 20% 95%;
+    
+    --popover: 220 18% 14%;
+    --popover-foreground: 210 20% 95%;
+    
+    --secondary: 220 18% 18%;
+    --secondary-foreground: 210 20% 90%;
+    
+    --muted: 220 18% 18%;
+    --muted-foreground: 215 16% 60%;
+    
+    --accent: 169 40% 18%;
+    --accent-foreground: 169 70% 60%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 160 70% 40%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 80% 45%;
+    --warning-foreground: 0 0% 100%;
+    
+    --border: 220 18% 22%;
+    --input: 220 18% 22%;
+    --ring: 169 70% 45%;
+    
+    --sidebar-background: 220 18% 12%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 169 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 169 40% 18%;
+    --sidebar-accent-foreground: 169 70% 60%;
+    --sidebar-border: 220 18% 22%;
+    --sidebar-ring: 169 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .medical-card {
+    @apply bg-card rounded-xl border border-border shadow-sm;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .medical-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .medical-badge-low {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  
+  .medical-badge-moderate {
+    @apply bg-amber-50 text-amber-700 border border-amber-200;
+  }
+  
+  .medical-badge-high {
+    @apply bg-rose-50 text-rose-700 border border-rose-200;
+  }
+  
+  .disclaimer-banner {
+    @apply bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg text-sm;
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-scan {
+    animation: scan 2s ease-in-out infinite;
+  }
+}
+
+@keyframes scan {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+}
